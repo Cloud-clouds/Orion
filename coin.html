@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orion | Coin</title>
+<link rel="stylesheet" href="css/coin.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="icon" href="assets/icons/comet.png" type="image/png">
+
+</head>
+<body>
+
+<!-- Background video -->
+<video autoplay muted loop id="bg-video">
+  <source src="assets/videos/stars.mp4" type="video/mp4">
+</video>
+
+<!-- Header -->
+<div id="header-container"></div>
+
+<!-- Coin Page Main Card -->
+<div class="main-card coin-card">
+  
+  <h2>Your Coins & Wallet</h2>
+
+  <!-- Silver Stars Section -->
+  <div class="coin-section">
+    <img src="assets/icons/icon1.png" class="coin-img" alt="Silver Star">
+    <div class="coin-info">
+      <span id="silver-stars-main">0</span> Silver Stars
+    </div>
+    <button class="lesson-btn convert-btn" id="silver-to-gold-btn">Convert to Gold</button>
+  </div>
+
+  <!-- Gold Stars Section -->
+  <div class="coin-section">
+    <img src="assets/icons/icon2.png" class="coin-img" alt="Gold Star">
+    <div class="coin-info">
+      <span id="gold-stars-main">0</span> Gold Stars
+    </div>
+    <button class="lesson-btn convert-btn" id="gold-to-money-btn">Turn to Money</button>
+  </div>
+
+  <!-- Money Section -->
+  <div class="coin-section">
+    <img src="assets/icons/80.png" class="coin-img" alt="Money">
+    <div class="coin-info">
+      $<span id="money-amount">0</span>
+    </div>
+  </div>
+
+  <!-- Test button to add 5000 silver stars -->
+  <div style="margin-top:20px;">
+    <button class="lesson-btn convert-btn" id="add-silver-test-btn">Add 5000 Silver Stars</button>
+  </div>
+
+</div>
+
+<script src="js/header.js"></script>
+<script src="js/coin.js"></script>
+<script>
+  loadHeader("header-container");
+</script>
+
+</body>
+</html>

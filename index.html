@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orion</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="assets/icons/comet.png" type="image/png">
+
+</head>
+<body>
+
+<!-- Video Background -->
+<video autoplay muted loop id="bg-video">
+    <source src="assets/videos/stars.mp4" type="video/mp4">
+</video>
+
+<!-- Frame 1: ORION + Explore -->
+<section class="frame frame1">
+    <div class="overlay">
+        <h1 class="glow-text">ORION</h1>
+        <button class="explore-btn" onclick="scrollToCard()">Explore</button>
+    </div>
+</section>
+
+<!-- Frames 2–6: empty frames for scroll effect -->
+<section class="frame frame2"></section>
+<section class="frame frame3"></section>
+<section class="frame frame4"></section>
+<section class="frame frame5"></section>
+<section class="frame frame6"></section>
+
+<!-- Frame 7: Login/Sign-up card -->
+<section class="frame frame7">
+    <div class="login-card" id="login-card">
+        <div class="card-inner" id="card-inner">
+            <!-- Login Form -->
+            <div class="form login-form">
+                <h2>Login</h2>
+                <input type="text" placeholder="Username" id="login-username"><br>
+                <input type="password" placeholder="Password" id="login-password"><br>
+                <button onclick="login()">Login</button>
+                <p>Don't have an account? <a href="#" onclick="flipCard(event)">Sign Up</a></p>
+            </div>
+
+            <!-- Sign-up Form -->
+            <div class="form signup-form">
+                <h2>Sign Up</h2>
+                <input type="text" placeholder="First Name" id="first-name"><br>
+                <input type="text" placeholder="Last Name" id="last-name"><br>
+                <input type="email" placeholder="Email" id="email"><br>
+                <input type="password" placeholder="Password" id="signup-password"><br>
+                <button onclick="createAccount()">Create Account</button>
+                <p>Already have an account? <a href="#" onclick="flipCard(event)">Login</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="js/main.js"></script>
+</body>
+</html>

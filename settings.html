@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings - Orion</title>
+<link rel="stylesheet" href="css/settings.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="icon" href="assets/icons/comet.png" type="image/png">
+
+</head>
+<body>
+
+<!-- Background video -->
+<video autoplay muted loop id="bg-video">
+    <source src="assets/videos/stars.mp4" type="video/mp4">
+</video>
+
+<!-- Header -->
+<div id="header-container"></div>
+
+<!-- Settings Card -->
+<div class="settings-card">
+    <h2>Settings</h2>
+
+    <div class="setting-item">
+        <button class="setting-btn" id="change-password">Change Password</button>
+    </div>
+
+    <div class="setting-item">
+        <label class="switch">
+            <input type="checkbox" id="toggle-notifications">
+            <span class="slider round"></span>
+        </label>
+        <span>Enable Notifications</span>
+    </div>
+
+    <div class="setting-item">
+        <label class="switch">
+            <input type="checkbox" id="toggle-darkmode">
+            <span class="slider round"></span>
+        </label>
+        <span>Dark Mode</span>
+    </div>
+
+    <div class="setting-item">
+        <button class="setting-btn" id="reset-progress">Reset Progress</button>
+    </div>
+</div>
+
+<script src="js/header.js"></script>
+<script src="js/settings.js"></script>
+<script>
+    loadHeader("header-container");
+</script>
+</body>
+</html>

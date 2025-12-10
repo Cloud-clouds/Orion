@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="assets/icons/comet.png" type="image/png">
+<title>Orion | Home</title>
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/header.css">
+</head>
+<body>
+
+<!-- Background video -->
+<video autoplay muted loop id="bg-video">
+  <source src="assets/videos/stars.mp4" type="video/mp4">
+</video>
+
+<!-- Header -->
+<header class="header">
+    <div class="header-left">
+        <img id="homeIcon" src="assets/icons/home.png" class="header-icon">
+        <img id="quizIcon" src="assets/icons/quiz.png" class="header-icon">
+        <img id="testIcon" src="assets/icons/test.png" class="header-icon">
+        <img id="marketIcon" src="assets/icons/marketplace.png" class="header-icon">
+        <img id="coinIcon" src="assets/icons/coin.png" class="header-icon">
+        <img id="settingsIcon" src="assets/icons/settings.png" class="header-icon">
+        <img id="profileIcon" src="assets/icons/profile.png" class="header-icon">
+    </div>
+
+    <div class="header-right">
+        <img id="user-avatar" class="user-avatar" src="">
+        <span id="user-name" class="user-name"></span>
+
+        <div class="header-stat">
+            <img src="assets/icons/76.png" class="header-stat-icon">
+            <span id="xp-amount">0</span>
+        </div>
+        <div class="header-stat">
+            <img src="assets/icons/icon1.png" class="header-stat-icon">
+            <span id="silver-stars">0</span>
+        </div>
+        <div class="header-stat">
+            <img src="assets/icons/icon2.png" class="header-stat-icon">
+            <span id="gold-stars">0</span>
+        </div>
+    </div>
+</header>
+
+<!-- Main content card for lessons -->
+<div class="main-card">
+  <h1 class="title">Your Learning Modules</h1>
+  <div id="subject-container"></div>
+</div>
+
+<script src="js/home.js"></script>
+<script src="js/header.js"></script>
+</body>
+</html>

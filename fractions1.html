@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fractions 1 - Orion</title>
+<link rel="stylesheet" href="css/lesson.css">
+<link rel="icon" href="assets/icons/comet.png" type="image/png">
+
+</head>
+<body>
+
+<!-- Background video -->
+<video autoplay muted loop id="bg-video">
+  <source src="assets/videos/stars.mp4" type="video/mp4">
+</video>
+
+<!-- Fixed header -->
+<header class="header">
+  <div class="header-left">
+    <img src="assets/icons/home.png" class="header-icon" onclick="goHome()">
+    <img src="assets/icons/quiz.png" class="header-icon">
+    <img src="assets/icons/test.png" class="header-icon">
+    <img src="assets/icons/marketplace.png" class="header-icon">
+    <img src="assets/icons/coin.png" class="header-icon">
+    <img src="assets/icons/settings.png" class="header-icon">
+    <img src="assets/icons/profile.png" class="header-icon">
+  </div>
+  <div class="header-right">
+    <img id="user-avatar" class="user-avatar" src="">
+    <span id="user-name" class="user-name"></span>
+
+    <img src="assets/icons/76.png" class="header-stat-icon">
+    <span id="xp-amount">0</span>
+
+    <img src="assets/icons/icon1.png" class="header-stat-icon">
+    <span id="silver-stars">0</span>
+
+    <img src="assets/icons/icon2.png" class="header-stat-icon">
+    <span id="gold-stars">0</span>
+  </div>
+</header>
+
+<!-- Lesson Card -->
+<div class="lesson-card">
+  <h1>Fractions 1</h1>
+
+  <!-- Notes Section -->
+  <div class="lesson-section">
+    <h2>Lesson Notes</h2>
+    <p>
+      Fractions represent parts of a whole. A fraction consists of a numerator and a denominator.
+      Example: 1/2 means 1 part out of 2 equal parts. Fractions can be added, subtracted, multiplied,
+      and divided. Remember to simplify fractions where possible.
+    </p>
+    <ul>
+      <li>Adding fractions: a/b + c/b = (a+c)/b</li>
+      <li>Subtracting fractions: a/b - c/b = (a-c)/b</li>
+      <li>Multiplying fractions: a/b * c/d = (a*c)/(b*d)</li>
+      <li>Dividing fractions: a/b ÷ c/d = (a*d)/(b*c)</li>
+    </ul>
+  </div>
+
+  <!-- Practice Questions -->
+  <div class="lesson-section">
+    <h2>Practice Questions</h2>
+    <div class="question" data-difficulty="1">
+      <p>1. What is 1/2 of 10?</p>
+      <button class="answer-btn" data-correct="false">3</button>
+      <button class="answer-btn" data-correct="true">5</button>
+      <button class="answer-btn" data-correct="false">6</button>
+    </div>
+    <div class="question" data-difficulty="2">
+      <p>2. Simplify 4/8.</p>
+      <button class="answer-btn" data-correct="true">1/2</button>
+      <button class="answer-btn" data-correct="false">2/4</button>
+      <button class="answer-btn" data-correct="false">1/4</button>
+    </div>
+    <div class="question" data-difficulty="3">
+      <p>3. Multiply 2/3 by 3/4.</p>
+      <button class="answer-btn" data-correct="true">1/2</button>
+      <button class="answer-btn" data-correct="false">2/7</button>
+      <button class="answer-btn" data-correct="false">3/5</button>
+    </div>
+  </div>
+
+  <button id="complete-btn" class="complete-btn">Complete Lesson</button>
+</div>
+
+<script src="js/lesson.js"></script>
+</body>
+</html>

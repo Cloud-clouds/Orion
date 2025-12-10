@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tests - Orion</title>
+<link rel="stylesheet" href="css/test.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="icon" href="assets/icons/comet.png" type="image/png">
+
+</head>
+<body>
+
+<!-- Background Video -->
+<video autoplay muted loop id="bg-video">
+    <source src="assets/videos/stars.mp4" type="video/mp4">
+</video>
+
+<!-- Header container for reusable header -->
+<div id="header-container"></div>
+
+<!-- Main Test Container -->
+<div class="main-card" id="test-container">
+    <h2>Grade 5 Tests</h2>
+    <div id="test-list"></div>
+    <div id="question-container" style="display:none;"></div>
+    <button id="complete-test-btn" class="lesson-btn" style="display:none;">Complete Test</button>
+</div>
+
+<!-- Scripts -->
+<script src="js/header.js"></script>
+<script>
+    // Load reusable header
+    loadHeader("header-container");
+</script>
+<script src="js/test.js"></script>
+</body>
+</html>

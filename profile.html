@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Profile - Orion</title>
+<link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+
+<video autoplay muted loop id="bg-video">
+    <source src="assets/videos/stars.mp4" type="video/mp4">
+</video>
+
+<div class="card-container">
+    <h2>Create Your Profile</h2>
+
+    <label>First Name</label>
+    <input type="text" id="first-name">
+
+    <label>Last Name</label>
+    <input type="text" id="last-name">
+
+    <label>Password</label>
+    <input type="password" id="password">
+
+    <label>Grade</label>
+    <select id="grade">
+        <option value="">Select Grade</option>
+        <option value="Grade 1">Grade 1</option>
+        <option value="Grade 2">Grade 2</option>
+        <option value="Grade 3">Grade 3</option>
+        <option value="Grade 4">Grade 4</option>
+        <option value="Grade 5">Grade 5</option>
+        <option value="Grade 6">Grade 6</option>
+    </select>
+
+    <label>Subjects</label>
+    <div class="subject-boxes" id="subject-boxes">
+        <div class="subject-box" data-value="Math">Math</div>
+        <div class="subject-box" data-value="Science">Science</div>
+        <div class="subject-box" data-value="English">English</div>
+        <div class="subject-box" data-value="History">History</div>
+        <div class="subject-box" data-value="Geography">Geography</div>
+    </div>
+<label>Choose Avatar</label>
+    <div class="avatar-grid" id="avatar-grid">
+        <!-- Add 25 avatars here -->
+        <img src="assets/avatars/avatar1.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar2.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar3.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar4.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar5.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar6.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar7.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar8.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar9.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar10.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar11.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar12.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar13.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar14.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar15.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar16.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar17.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar18.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar19.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar20.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar21.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar22.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar23.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar24.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <img src="assets/avatars/avatar25.jpg" class="avatar-img" onclick="selectAvatar(this)">
+        <!-- Continue up to 25 avatars -->
+    </div>
+
+
+
+    <button class="letsgo-btn" id="letsgo-btn" type="button">Let's Go</button>
+</div>
+
+<script src="js/profile.js"></script>
+</body>
+</html>

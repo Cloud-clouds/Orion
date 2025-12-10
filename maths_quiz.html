@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fractions Quiz - Orion</title>
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="icon" href="assets/icons/comet.png" type="image/png">
+
+<style>
+/* Answer buttons matching Complete button */
+.answer-btn {
+    padding: 15px 30px;
+    margin: 10px;
+    border-radius: 25px;
+    border: 2px solid gold;
+    background: rgba(0,0,0,0.25);
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.25s;
+    box-shadow: 0 0 10px black;
+}
+.answer-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px gold;
+}
+</style>
+</head>
+<body>
+
+<!-- Background Video -->
+<video autoplay muted loop id="bg-video">
+    <source src="assets/videos/stars.mp4" type="video/mp4">
+</video>
+
+<!-- Header Container -->
+<div id="header-container"></div>
+
+<!-- Quiz Content -->
+<div class="main-card" id="quiz-container">
+    <h2>Fractions Quiz - Grade 5</h2>
+
+    <!-- Example Questions -->
+    <div class="question" data-difficulty="1">
+        <p>1. What is 1/2 of 10?</p>
+        <button class="answer-btn" data-correct="true">5</button>
+        <button class="answer-btn" data-correct="false">4</button>
+        <button class="answer-btn" data-correct="false">6</button>
+        <button class="answer-btn" data-correct="false">8</button>
+    </div>
+
+    <div class="question" data-difficulty="2">
+        <p>2. What is 3/4 of 20?</p>
+        <button class="answer-btn" data-correct="false">10</button>
+        <button class="answer-btn" data-correct="true">15</button>
+        <button class="answer-btn" data-correct="false">12</button>
+        <button class="answer-btn" data-correct="false">18</button>
+    </div>
+
+    <div class="question" data-difficulty="3">
+        <p>3. Simplify 8/12</p>
+        <button class="answer-btn" data-correct="true">2/3</button>
+        <button class="answer-btn" data-correct="false">4/6</button>
+        <button class="answer-btn" data-correct="false">1/2</button>
+        <button class="answer-btn" data-correct="false">3/4</button>
+    </div>
+
+    <!-- Add additional questions similarly up to 10 -->
+</div>
+
+<!-- Complete Quiz Button -->
+<div style="text-align:center; margin-top: 20px;">
+    <button class="lesson-btn" id="complete-btn">Complete Quiz</button>
+</div>
+
+<script src="js/header.js"></script>
+<script>
+    // Load reusable header
+    loadHeader("header-container");
+
+    // Load profile
+    let profile = JSON.parse(localStorage.getItem("profile")) || {};
+    if(!profile.completedLessons) profile.completedLessons = [];
+
+    // Populate header stats
+    document.getElementById("user-avatar").src = profile.avatar || "";
+    document.getElementById("user-name").textContent = profile.firstName || "";
+    document.getElementById("xp-amount").textContent = profile.xp || 0;
+    document.getElementById("silver-stars").textContent = profile.silverStars || 0;
+    document.getElementById("gold-stars").textContent = profile.goldStars || 0;
+
+    // Quiz logic
+    const questions = document.querySelectorAll(".question");
+    let lessonXP = 0;
+    let lessonSilver = 0;
+
+    questions.forEach(q => {
+        const buttons = q.querySelectorAll(".answer-btn");
+        const difficulty = parseInt(q.dataset.difficulty);
+        buttons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const correct = btn.dataset.correct === "true";
+                buttons.forEach(b => b.disabled = true); // disable all buttons after click
+                btn.style.boxShadow = correct ? "0 0 20px lime" : "0 0 20px red"; // green for correct, red for wrong
+                if(correct) {
+                    lessonXP += 10*difficulty;
+                    lessonSilver += difficulty;
+                }
+            });
+        });
+    });
+
+    // Complete quiz
+    document.getElementById("complete-btn").addEventListener("click", () => {
+        const lessonId = "fractions_quiz";
+        // Award silver stars only if first completion
+        if(!profile.completedLessons.includes(lessonId)) {
+            profile.silverStars = (profile.silverStars || 0) + lessonSilver;
+            profile.completedLessons.push(lessonId);
+        }
+        profile.xp = (profile.xp || 0) + lessonXP;
+
+        // Gold stars conversion: 50 silver = 1 gold
+        if(profile.silverStars >= 50){
+            const goldEarned = Math.floor(profile.silverStars / 50);
+            profile.goldStars = (profile.goldStars || 0) + goldEarned;
+            profile.silverStars = profile.silverStars % 50;
+        }
+
+        // Save profile
+        localStorage.setItem("profile", JSON.stringify(profile));
+
+        // Redirect to home
+        window.location.href = "home.html";
+    });
+</script>
+
+</body>
+</html>
